@@ -3,6 +3,8 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
+classifiers = ["License :: OSI Approved :: MIT License", "Programming Language :: Python :: 3"]
+readme = "README.md"
 name = "aetherforge-swarm-ext"
 version = "0.1.0"
 description = "AetherForge Swarm Extensions — ILS, Perception, Planning, Legacy modules"
@@ -15,3 +17,6 @@ dependencies = [
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/swarm_ext"]
+
+[project.urls]
+Repository = "https://github.com/starlink-awaken/omostation-aetherforge-swarm-ext"
