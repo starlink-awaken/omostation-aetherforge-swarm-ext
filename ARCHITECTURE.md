@@ -2,73 +2,40 @@
 type: ssot
 owner: governance-team
 last_updated: 2026-12-16
-last-reviewed: 2026-09-18
-
+last-reviewed: 2026-12-16
 lifecycle: entry
 status: active
 ---
 
-# aetherforge — Architecture
+# AetherForge Swarm Extensions — Architecture
 
-> **Layer**: X 横切框架
-> **Role**: 算力网格 + LLM 网关 + 群体智能引擎
-> **Stack**: Python 3.13+, uv workspace, hatchling, fastmcp
-> **Health**: See local CI and package-level verification
-> **SSOT**: 运行时健康、包级成熟度、能力并入状态以本项目 CI、本地验证和 workspace governance SSOT 为准
-> **Note**: LLM Gateway 能力已于 2026-06-16 从 `projects/llm-gateway/` 并入 `packages/gateway/`
->
-> 系统全景参见：[`../../docs/PANORAMA.md`](../../docs/PANORAMA.md)
+> **Layer**: X 横切框架（蜂群扩展面）
+> **Role**: 在 AetherForge 核心蜂群引擎之上提供 ILS / Perception / Planning / Legacy 扩展
+> **Stack**: Python 3.10+ / uv / pytest
 
----
-
-## 1. 内部架构
-
-```mermaid
-
-graph TB
-    CLI[aetherforge CLI]
-    MCP[aetherforge MCP]
-    GW[llm_gateway]
-    Mesh[compute_mesh]
-    Swarm[swarm_engine]
-    Providers[LLM Providers]
-    Nodes[Compute Nodes]
-
-    CLI --> GW
-    CLI --> Mesh
-    CLI --> Swarm
-    MCP --> GW
-    GW --> Providers
-    Mesh --> Nodes
-    Swarm --> Mesh
+## 定位
 
 ```
-
-## 2. 入口
-
-| Type | Entry | Port / Notes |
-|:--|:--|:--|
-| CLI | `aetherforge` | gateway/mesh/swarm subcommands |
-| MCP stdio | `aetherforge-mcp` | forge_generate, forge_mesh_status, ... |
-
-## 3. 核心模块
-
-| Module | Responsibility |
-|:--|:--|
-| `src/aetherforge/cli.py` | Unified CLI dispatcher |
-| `src/aetherforge/mcp_server.py` | Aggregated MCP server |
-| `packages/gateway/src/llm_gateway/` | LLM provider routing / fallback (target SSOT) |
-| `packages/gateway/src/llm_gateway/_legacy/` | Migrated code from `projects/llm-gateway/` |
-| `packages/gateway/MERGE-CHECKLIST.md` | Capability merge roadmap |
-| `packages/mesh/src/compute_mesh/` | Compute node discovery / scheduler |
-| `packages/swarm/src/swarm_engine/` | Swarm orchestration |
-
-## 4. 测试
-
-```bash
-cd projects/aetherforge && make test
+projects/aetherforge/            ── 核心蜂群引擎
+projects/aetherforge-swarm-ext/  ── 扩展模块（本仓）
+projects/swarm-engine/           ── 群体智能调度
 ```
 
-## 架构概览
+## 模块
 
-参见工作区架构概览图：[`../../docs/ARCHITECTURE-DIAGRAM.md`](../../docs/ARCHITECTURE-DIAGRAM.md)
+| 包 | 职责 |
+|:---|:-----|
+| `ils` | 智能体搜索与发现（Iterative Local Search 等） |
+| `perception` | 环境感知与状态收集 |
+| `planning` | 任务规划与分解 |
+| `legacy` | 兼容层与迁移桥接 |
+
+## 目录结构
+
+```
+omostation-aetherforge-swarm-ext/
+├── src/               # ils / perception / planning / legacy
+├── tests/
+├── pyproject.toml
+└── README.md
+```

@@ -1,41 +1,56 @@
+---
+type: ssot
+owner: governance-team
+last_updated: 2026-12-16
+last-reviewed: 2026-12-16
+lifecycle: entry
+status: active
+---
+
 # AGENTS.md — AetherForge Swarm Extensions
 
-> eCOS v5 蜂群扩展模块 · ILS 搜索 + Perception 感知 + Planning 规划 + Legacy 桥接
+> AetherForge  swarm 扩展包（ILS 等），扩展集群编排能力
 
-## Quick Commands
+## Role
 
-```bash
-cd projects/aetherforge-swarm-ext
-uv run pytest tests/ -q
-uv run ruff check src/
-```
+- Layer: L2
+- Stack: Python / uv / pytest
+- Responsibility: AetherForge  swarm 扩展包（ILS 等），扩展集群编排能力
 
-## Architecture
+## Before Editing
 
-扩展层补充 AetherForge 核心引擎的能力：
+1. Read this file and [`CLAUDE.md`](CLAUDE.md) when it exists.
+2. Check `git status --short` inside this project and at the workspace root.
+3. Read the specific source or tests you are about to change.
+4. Prefer project-local commands and targeted tests.
 
-```
-aetherforge/              ── 核心引擎
-aetherforge-swarm-ext/    ── 扩展模块（本仓）
-swarm-engine/             ── 群体智能调度
-```
-
-### 模块
-
-| 模块 | 职责 |
-|:-----|:------|
-| `ils/` | 智能体搜索与发现 |
-| `perception/` | 环境感知与状态收集 |
-| `planning/` | 任务规划与分解 |
-| `legacy/` | 兼容层与迁移桥接 |
-
-## Dependencies
-
-- Python >=3.10, uv
-- 依赖 aetherforge 核心 SDK
-
-## Testing
+## Commands
 
 ```bash
 uv run pytest tests/ -q
+uv run python -m <module> --help
 ```
+
+## Key Files
+
+```
+src/（扩展包）
+tests/
+pyproject.toml
+```
+
+## Always Do
+
+- 改动前读相关源码与测试；跑项目本地测试。
+- 新增/修改 SSOT 类文件后同步引用与索引。
+- 保持文档 frontmatter 的 `last_updated` 与实际一致。
+
+## Never Do
+
+- 不提交密钥/个人身份/绝对本机路径（用环境变量或 `~`）。
+- 不绕过 git hooks（`--no-verify` 等）；钩子失败修根因。
+- 不硬编码易变事实（端口、健康数值、计数）到文档。
+
+## Resources
+
+- [README.md](README.md) · [ARCHITECTURE.md](ARCHITECTURE.md) · [CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md)
