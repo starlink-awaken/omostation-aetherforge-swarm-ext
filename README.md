@@ -17,6 +17,9 @@ last-reviewed: 2026-12-16
 
 > X 横切 · AetherForge 蜂群扩展模块 —— ILS 智能体搜索、Perception 感知、Planning 规划、Legacy 兼容层。
 
+
+> 📖 **上手**：[`docs/GUIDE.md`](docs/GUIDE.md) · ▶️ **可运行示例**：[`examples/`](examples/)
+
 ## What It Owns
 
 在 AetherForge 核心蜂群引擎之上的扩展包：
