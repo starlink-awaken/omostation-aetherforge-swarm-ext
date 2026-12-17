@@ -11,7 +11,6 @@ description = "AetherForge Swarm Extensions — ILS, Perception, Planning, Legac
 requires-python = ">=3.10"
 license = {text = "MIT"}
 dependencies = [
-    "aetherforge-swarm",
     "pyyaml>=6.0",
 ]
 
